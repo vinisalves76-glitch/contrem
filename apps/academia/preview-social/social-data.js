@@ -6,7 +6,21 @@
   const rafael = { name: 'Rafael Lima', role: 'Mecânico de manutenção' };
   const juliana = { name: 'Juliana Martins', role: 'Técnica de manutenção' };
   const andre = { name: 'André Nunes', role: 'Mecânico de campo' };
-  const categories = ['Motores diesel', 'Hidráulica', 'Elétrica', 'Manutenção e segurança'];
+  const categories = ['Motores diesel', 'Hidráulica', 'Elétrica', 'Manutenção e segurança', 'Assuntos gerais'];
+  const courses = [
+    {
+      id: 'preview-diesel', name: 'Motor Diesel Básico', category: 'Motores diesel', icon: '⚙️',
+      description: 'Conheça a entrada de ar, a combustão e a saída dos gases em motores diesel.',
+      hours: 1,
+      lessons: [{ id: 'preview-diesel-admission', name: 'Admissão e escape', description: 'A admissão leva ar ao motor. Após a combustão, os gases saem pelo sistema de escape.' }],
+    },
+    {
+      id: 'preview-hydraulics', name: 'Hidráulica Básica', category: 'Hidráulica', icon: '◈',
+      description: 'Aprenda a distinguir pressão e vazão em sistemas hidráulicos.',
+      hours: 1,
+      lessons: [{ id: 'preview-hydraulics-flow', name: 'Pressão e vazão', description: 'Pressão é força por unidade de área. Vazão é o volume de fluido que passa por um ponto em determinado tempo.' }],
+    },
+  ];
   const ago = hours => new Date(Date.now() - hours * 3600000).toISOString();
   const message = (id, author, text, hours) => ({ id, author, text, createdAt: ago(hours) });
 
@@ -47,6 +61,20 @@
           ...message('electrical-question', rafael, 'Quero me acostumar com a leitura dos símbolos e com a legenda do fabricante. Por onde vocês começaram a estudar?', 27),
           title: 'Dicas para começar a ler esquemas elétricos',
           category: categories[2],
+          resolved: false,
+          replies: [],
+        },
+        {
+          ...message('course-diesel-question', rafael, 'Na aula sobre admissão e escape, fiquei em dúvida ao seguir o caminho do ar no desenho. Qual é a primeira etapa antes de o ar entrar no cilindro?', 6),
+          title: 'Dúvida sobre o caminho do ar na admissão',
+          courseId: courses[0].id,
+          resolved: false,
+          replies: [],
+        },
+        {
+          ...message('course-hydraulics-question', juliana, 'Estou fazendo um resumo da aula. Em quais unidades vocês costumam encontrar pressão e vazão nas fichas técnicas?', 9),
+          title: 'Unidades de pressão e de vazão',
+          courseId: courses[1].id,
           resolved: false,
           replies: [],
         },
@@ -114,5 +142,5 @@
     }
   }
 
-  window.ContremSocialPreview = { me, categories, storageKey, read, write, find, addMessage, photo };
+  window.ContremSocialPreview = { me, courses, categories, storageKey, read, write, find, addMessage, photo };
 })();

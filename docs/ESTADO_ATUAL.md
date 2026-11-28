@@ -50,4 +50,4 @@ Branch `feature/studio-configuracoes-treinamento` derivada da `main` `791783b`. 
 
 ## Prévia de Comunidade e Fórum — 28/11/2026
 
-A branch `feature/academia-comunidade-forum`, derivada da `main`, integra **Comunidade** e **Fórum** ao menu do aluno e **Moderação** ao painel ADM de teste. A rota `/academia/preview-social/index.html` existe no build de Preview e usa dados fictícios armazenados no navegador. Ver `docs/continuidade/academia-comunidade-forum.md`.
+A branch `feature/academia-comunidade-forum`, derivada da `main`, oferece **Comunidade** e **Fórum geral** no menu do aluno, **Fórum do curso** na sala de aula e **Moderação** no painel ADM de teste. A rota `/academia/preview-social/index.html` existe no build de Preview e usa dados fictícios armazenados no navegador. Ver `docs/continuidade/academia-comunidade-forum.md`.

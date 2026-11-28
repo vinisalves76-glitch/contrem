@@ -8,11 +8,16 @@
   const studentNav = byId('studentNav');
   const adminNav = byId('adminNav');
   const community = workspace('socialCommunity', 'community', 'Comunidade');
-  const forum = workspace('socialForum', 'forum', 'Fórum');
+  const generalForum = workspace('socialGeneralForum', 'forum', 'Fórum geral');
+  const courseForum = workspace('socialCourseForum', 'course-forum', 'Fórum do curso');
+  const forum = document.createElement('div');
+  forum.id = 'socialForum';
+  generalForum.append(forum);
   const moderation = workspace('socialModeration', '', 'Moderação');
   let role = '';
   let openPost = '';
   let openTopic = '';
+  let forumCourse = null;
   let modKind = 'posts';
   let removal = null;
   const date = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short' });
@@ -37,14 +42,23 @@
   }
 
   const communityTab = navButton('Comunidade', '◉');
-  const forumTab = navButton('Fórum', '▤');
+  const forumTab = navButton('Fórum geral', '▤');
   const modTab = navButton('Moderação', '▤');
   communityTab.dataset.studentArea = 'community';
   forumTab.dataset.studentArea = 'forum';
   byId('studentTab').after(communityTab, forumTab);
   adminNav.append(modTab);
-  byId('studentView').append(community, forum);
+  byId('studentView').append(community, generalForum, courseForum);
   byId('adminView').append(moderation);
+
+  const courseActions = document.createElement('div');
+  courseActions.className = 'social-actions social-course-actions';
+  const courseForumButton = navButton('Fórum do curso', '▤');
+  courseForumButton.className = 'outline';
+  const back = byId('back');
+  back.before(courseActions);
+  courseActions.append(back, courseForumButton);
+  byId('classView').classList.add('social-course-preview');
 
   // Mount the Academy list expected by the standard student navigation.
   const academies = document.createElement('section');
@@ -90,33 +104,35 @@
         <div class="social-list" data-feed aria-label="Publicações dos alunos"></div>
       </div>
       <aside class="social-card social-aside">
-        <h2>Fórum técnico</h2>
-        <p>Precisa de ajuda com um caso de campo? Abra uma pergunta e acompanhe as respostas dos colegas.</p>
-        <button type="button" class="outline" data-student-area="forum">Abrir Fórum</button>
+        <h2>Fórum geral</h2>
+        <p>Converse com outros alunos sobre dúvidas, casos de campo e outros assuntos.</p>
+        <button type="button" class="outline" data-student-area="forum">Abrir fórum geral</button>
       </aside>
     </div>`;
 
-  forum.innerHTML = heading('Fórum', 'Tire dúvidas de cursos e compartilhe casos técnicos do dia a dia.',
-    '<button type="button" class="primary" data-social-action="question" aria-expanded="false" aria-controls="social-question">Nova pergunta</button>') + `
+  const generalIntro = 'Abra tópicos sobre qualquer assunto e converse com os alunos da CONTREM Academia.';
+  forum.innerHTML = '<button class="outline social-back-course" type="button" data-social-action="back-course" hidden>← Voltar para o curso</button>'
+    + heading('Fórum geral', generalIntro,
+    '<button id="social-new-question" type="button" class="primary" data-social-action="question" aria-expanded="false" aria-controls="social-question">Novo tópico</button>') + `
     ${status}
     <form id="social-question" class="social-card social-compose social-question" data-social-form="topic" hidden>
-      <h2>Faça uma pergunta</h2>
+      <h2>Novo tópico</h2>
       <div class="social-filter-grid">
         <div><label for="social-title">Título</label><input id="social-title" name="title" maxlength="110" required></div>
-        <div><label for="social-category">Categoria</label><select id="social-category" name="category" required>
+        <div data-general-forum><label for="social-category">Categoria</label><select id="social-category" name="category" required>
           <option value="">Selecione</option>${categories}</select></div>
       </div>
-      <label for="social-question-text">Descreva a situação</label>
+      <label for="social-question-text">Mensagem</label>
       <textarea id="social-question-text" name="text" rows="4" maxlength="2000" required></textarea>
       <div class="social-actions social-compose-actions">
         <button type="button" class="outline" data-social-action="question">Cancelar</button>
-        <button type="submit" class="primary">Publicar pergunta</button>
+        <button type="submit" class="primary">Publicar tópico</button>
       </div>
     </form>
     <div data-forum-index>
       <div class="social-card social-filter-grid social-filters">
         <div><label for="social-topic-search">Buscar tópico</label><input id="social-topic-search" type="search" placeholder="Ex. motor diesel"></div>
-        <div><label for="social-topic-category">Categoria</label><select id="social-topic-category"><option value="">Todas</option>${categories}</select></div>
+        <div data-general-forum><label for="social-topic-category">Categoria</label><select id="social-topic-category"><option value="">Todas</option>${categories}</select></div>
       </div>
       <div class="social-list" data-topics></div>
     </div>
@@ -178,9 +194,11 @@
 
   const searchKey = value => value.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/\p{M}/gu, '');
   const badge = topic => `<span class="social-badge${topic.resolved ? ' resolved' : ''}">${topic.resolved ? 'Resolvido' : 'Em aberto'}</span>`;
+  const topicMeta = topic => `<div class="social-topic-meta">${topic.category ? `<span class="social-category">${esc(topic.category)}</span>` : ''}${badge(topic)}</div>`;
 
   function renderForum() {
-    const { topics } = data.read();
+    const courseId = forumCourse?.id ?? null;
+    const topics = data.read().topics.filter(topic => (topic.courseId ?? null) === courseId);
     const detail = forum.querySelector('[data-topic-detail]');
     const index = forum.querySelector('[data-forum-index]');
     const topic = topics.find(item => item.id === openTopic);
@@ -190,7 +208,7 @@
     if (topic) {
       detail.innerHTML = `
         <button class="outline" type="button" data-social-action="topics">Voltar aos tópicos</button>
-        <div class="social-topic-meta"><span class="social-category">${esc(topic.category)}</span>${badge(topic)}</div>
+        ${topicMeta(topic)}
         <h2 tabindex="-1">${esc(topic.title)}</h2>
         ${authorBox(topic)}${body(topic)}
         ${topic.author.name === data.me.name ? `<button class="outline" type="button" data-social-action="resolve" data-id="${esc(topic.id)}">${topic.resolved ? 'Reabrir tópico' : 'Marcar como resolvido'}</button>` : ''}
@@ -203,11 +221,11 @@
     const search = searchKey(byId('social-topic-search').value.trim());
     const category = byId('social-topic-category').value;
     const filtered = topics.filter(item => (!category || item.category === category)
-      && searchKey(`${item.title} ${item.text} ${item.category}`).includes(search));
+      && searchKey(`${item.title} ${item.text} ${item.category ?? ''}`).includes(search));
 
     forum.querySelector('[data-topics]').innerHTML = filtered.map(item => `
       <article class="social-card social-topic">
-        <div class="social-topic-meta"><span class="social-category">${esc(item.category)}</span>${badge(item)}</div>
+        ${topicMeta(item)}
         <h2><button type="button" class="social-topic-link" data-social-action="open-topic" data-id="${esc(item.id)}">${esc(item.title)}</button></h2>
         ${body(item)}
         <div class="social-topic-foot"><span>${esc(item.author.name)} <span aria-hidden="true">·</span> ${time(item)}</span><strong>${count(item.replies.length, 'resposta', 'respostas')}</strong></div>
@@ -219,6 +237,11 @@
     return `<button type="button" class="outline social-remove" data-social-action="remove" data-kind="${kind}" data-id="${esc(id)}" data-parent="${esc(parent)}">Excluir ${title}</button>`;
   }
 
+  function forumName(topic) {
+    if (!topic.courseId) return 'Fórum geral';
+    return data.courses.find(course => course.id === topic.courseId)?.name ?? 'Fórum do curso';
+  }
+
   function renderModeration() {
     const items = data.read()[modKind];
     const type = labels[modKind];
@@ -228,6 +251,7 @@
     moderation.querySelector('[data-mod-list]').innerHTML = items.map(item => `
       <article class="social-card social-mod-item">
         <div class="social-mod-row"><div>${item.title ? `<h2>${esc(item.title)}</h2>` : ''}${authorBox(item)}</div>${removalButton(modKind, item.id)}</div>
+        ${modKind === 'topics' ? `<p class="social-category social-mod-source">${esc(forumName(item))}</p>` : ''}
         ${body(item)}
         ${item.image ? `<img class="social-mod-photo" src="${esc(item.image)}" alt="${esc(item.alt)}">` : ''}
         ${item[type.children].map(child => `<article class="social-mod-child">
@@ -236,13 +260,31 @@
       </article>`).join('') || `<p class="social-card social-empty">Nenhum conteúdo para moderar ${type.location}.</p>`;
   }
 
-  function toggleQuestion(visible) {
+  function toggleQuestion(visible, focus = true) {
     const form = byId('social-question');
     form.hidden = !visible;
-    const button = forum.querySelector('header button');
+    const button = byId('social-new-question');
     button.setAttribute('aria-expanded', String(visible));
-    if (visible) byId('social-title').focus();
-    else button.focus();
+    if (focus) (visible ? byId('social-title') : button).focus();
+  }
+
+  function setForum(course = null) {
+    forumCourse = course;
+    openTopic = '';
+    const area = course ? courseForum : generalForum;
+    if (forum.parentElement !== area) area.append(forum);
+    forum.querySelector('h1').textContent = area.dataset.label;
+    forum.querySelector('.social-heading p').textContent = course?.name ?? generalIntro;
+    forum.querySelector('.social-back-course').hidden = !course;
+    forum.classList.toggle('social-course-forum', Boolean(course));
+    for (const field of forum.querySelectorAll('[data-general-forum]')) field.hidden = Boolean(course);
+    byId('social-category').disabled = Boolean(course);
+    byId('social-question').reset();
+    byId('social-topic-search').value = '';
+    byId('social-topic-category').value = '';
+    toggleQuestion(false, false);
+    tell(forum);
+    renderForum();
   }
 
   function showModeration() {
@@ -266,13 +308,15 @@
     byId('login').classList.add('hidden');
     app.classList.remove('hidden');
     if (student) {
+      courses = data.courses;
+      refresh();
       show('studentView');
       studentName = data.me.name;
       byId('hello').textContent = studentName;
       window.dispatchEvent(new CustomEvent('contrem:academy-session-ready', { detail: { role, name: studentName } }));
       window.CONTREM_STUDENT_NAV.go('community');
       renderFeed();
-      renderForum();
+      setForum();
       community.querySelector('h1').focus();
     } else {
       showModeration();
@@ -302,14 +346,26 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
   });
   modTab.addEventListener('click', showModeration);
+  courseForumButton.addEventListener('click', () => {
+    if (role !== 'student' || !selectedCourse) return;
+    if (!window.CONTREM_STUDENT_NAV.go('course-forum')) return;
+    byId('player').src = 'about:blank';
+    setForum(selectedCourse);
+    forum.querySelector('h1').focus();
+  });
   byId('social-topic-search').addEventListener('input', renderForum);
   byId('social-topic-category').addEventListener('change', renderForum);
 
   app.addEventListener('click', async event => {
+    if (role === 'student' && event.target.closest('[data-student-area="forum"]')) {
+      setForum();
+      forum.querySelector('h1').focus();
+      return;
+    }
     const button = event.target.closest('[data-social-action]');
     if (!button) return;
     const { socialAction, id, kind, parent } = button.dataset;
-    const panel = button.closest('.social-workspace');
+    const panel = button.closest('#socialForum, .social-workspace');
     if (role !== (panel === moderation ? 'admin' : 'student')) return;
 
     try {
@@ -345,6 +401,12 @@
           break;
         case 'question':
           toggleQuestion(byId('social-question').hidden);
+          break;
+        case 'back-course':
+          window.CONTREM_STUDENT_NAV.go('courses');
+          renderClass();
+          show('classView');
+          courseForumButton.focus();
           break;
         case 'open-topic':
           openTopic = id;
@@ -420,7 +482,7 @@
     event.preventDefault();
     if (role !== 'student' || form.getAttribute('aria-busy') === 'true') return;
 
-    const panel = form.closest('.social-workspace');
+    const panel = form.closest('#socialForum, .social-workspace');
     const send = form.querySelector('button[type="submit"]');
     const fields = new FormData(form);
     const text = fields.get('text').trim();
@@ -445,15 +507,20 @@
         renderFeed();
         tell(community, 'Publicação adicionada à Comunidade.');
       } else if (kind === 'topic') {
+        const course = forumCourse;
         const title = fields.get('title').trim();
-        const category = fields.get('category');
-        if (!title || !data.categories.includes(category)) throw Error('Informe o título e escolha uma categoria.');
-        await data.write(state => state.topics.unshift({ ...message, title, category, resolved: false, replies: [] }));
+        const category = course ? null : fields.get('category');
+        if (!title) throw Error('Informe o título do tópico.');
+        if (!course && !data.categories.includes(category)) throw Error('Escolha uma categoria.');
+        await data.write(state => state.topics.unshift({
+          ...message, title, category, courseId: course?.id ?? null, resolved: false, replies: [],
+        }));
+        if (role !== 'student' || forumCourse !== course) return;
         openTopic = message.id;
         toggleQuestion(false);
         renderForum();
-        tell(forum, 'Pergunta publicada.');
-        forum.querySelector('[data-topic-detail] h2').focus();
+        tell(forum, 'Tópico publicado.');
+        forum.querySelector('[data-topic-detail] h2')?.focus();
       } else if (kind === 'comment') {
         await data.write(state => data.find(state.posts, form.dataset.id).comments.push(message));
         renderFeed();

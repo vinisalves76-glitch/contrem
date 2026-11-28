@@ -158,9 +158,21 @@
 .social-heading button,
 .social-topic-detail > button,
 .social-aside button,
+.social-back-course,
 .social-remove {
   min-height: 42px;
   font-size: 0.94rem;
+}
+
+.social-course-actions,
+.social-back-course {
+  margin-bottom: 16px;
+}
+
+.social-course-preview .video,
+.social-course-preview #lessonVideoStatus,
+.social-course-preview .videoLayout > .panel > .notice {
+  display: none;
 }
 
 .social-compose-actions {
@@ -259,6 +271,10 @@
   display: grid;
   gap: 14px;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.social-course-forum .social-filter-grid {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .social-filters,
@@ -379,6 +395,10 @@
 
 .social-mod-row h2 {
   margin-bottom: 11px;
+}
+
+.social-mod-source {
+  margin: 12px 0 0;
 }
 
 .social-mod-photo {
