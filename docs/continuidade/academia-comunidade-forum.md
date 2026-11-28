@@ -18,3 +18,7 @@ Uma publicação para contas reais requer persistência compartilhada, autoriza�
 ## Primeira prévia
 
 Vercel `dpl_HYECCk94mf9A1y32mfZWVTSnctzF`, estado `READY`, commit de código `c7fe3b93ece7fe6044a241a6a3ef93825623339d`. A página e o script de interface retornaram HTTP 200. [Abrir pela Vercel](https://contrem-428sldfwt-vinicius-alves-projects-fdea38e8.vercel.app/academia/preview-social/index.html).
+
+## Prévia com fóruns por curso
+
+Vercel `dpl_pZnsBsLTD31Di5UiVCesSnnLHAmj`, estado `READY`, commit `f5b268d`. A entrada de teste e o script de interface retornaram HTTP 200 no endereço da branch. [Abrir a prévia atualizada](https://contrem-git-feature-aca-79c63c-vinicius-alves-projects-fdea38e8.vercel.app/academia/preview-social/index.html).
