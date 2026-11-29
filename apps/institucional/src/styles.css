@@ -306,7 +306,7 @@ dialog h2{font-size:clamp(40px,5vw,62px);margin-top:19px}
   .hero-photo,.hero-video{object-position:71% center}
   .hero-vignette{background:linear-gradient(90deg,#05121CEB,#05121CAA),linear-gradient(0deg,#05121CBB,transparent 50%)}
   .hero-content{padding-top:93px}
-  .hero h1{font-size:clamp(43px,12.5vw,87px);letter-spacing:-.01em;line-height:.92;max-width:660px;margin-top:24px}
+  .hero h1{font-size:clamp(38px,12vw,82px);letter-spacing:-.01em;line-height:.92;max-width:660px;margin-top:24px}
   .hero-lower{margin-top:29px;gap:23px}
   .hero-lower p{font-size:16px;max-width:450px;line-height:1.5}
   .hero-actions{align-items:stretch;gap:12px;flex-direction:column}
@@ -369,9 +369,10 @@ dialog h2{font-size:clamp(40px,5vw,62px);margin-top:19px}
 @media(max-width:380px){
   :root{--pad:18px}
   .brand-type small{letter-spacing:.06em}
-  .hero h1{font-size:clamp(43px,12.5vw,50px)}
+  .hero h1{font-size:clamp(38px,12vw,48px)}
   .hero-foot{margin-top:45px}
   .ecosystem-card .eco-center strong{font-size:60px}
+  .tec-card .eco-center strong{font-size:122px}
   .field-message h2{font-size:48px}
   .method-steps article{grid-template-columns:1fr}
 }
