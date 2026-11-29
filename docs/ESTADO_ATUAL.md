@@ -47,3 +47,7 @@ Branch `feature/studio-configuracoes-treinamento` derivada da `main` `791783b`. 
 ## Padrão de treinamentos interativos e SCORM — 28/11/2026
 
 `docs/PADRAO_SCORM_CONTREM.md` é o padrão canônico para planejar, gerar JSON, revisar e publicar treinamentos interativos da Academia. As instruções da raiz, da Academia e o guia inicial exigem sua leitura antes de iniciar o conteúdo. O documento distingue o que o Studio e o player publicam do que o exportador SCORM 1.2 demonstrativo transporta. Mudanças neste padrão devem ser revisadas no mesmo PR que alterar o fluxo. Entrega apenas documental, sem mudanças de aplicação, banco ou cursos publicados.
+
+## Preview de navegação no editor — 29/11/2026
+
+Branch `feature/studio-configuracoes-na-lateral` separa configurações gerais e edição dos módulos no menu lateral do Studio. Ao abrir um módulo, as configurações gerais saem da área principal. Ver `docs/continuidade/studio-configuracoes-na-lateral.md`. Somente preview; produção permanece inalterada.
