@@ -39,8 +39,8 @@ O arquivo de importação é JSON UTF-8 com `format: "contrem-course-v1"` e `mod
   "duration": "1,5 horas",
   "brief": "Orientações para revisão editorial",
   "materials": "Notas do instrutor",
-  "coverImage": "",
-  "cardImage": "",
+  "coverImage": "data:image/jpeg;base64,COLE_AQUI_O_BASE64_COMPLETO_DA_CAPA",
+  "cardImage": "data:image/webp;base64,COLE_AQUI_O_BASE64_COMPLETO_DO_CARD",
   "interactive": true,
   "quiz": true,
   "score": 80,
@@ -55,7 +55,13 @@ O arquivo de importação é JSON UTF-8 com `format: "contrem-course-v1"` e `mod
       "question": "Situação prática com uma decisão clara?",
       "options": ["Alternativa A", "Alternativa B", "Alternativa C"],
       "correct": 1,
-      "image": "",
+      "images": [
+        {
+          "url": "data:image/png;base64,COLE_AQUI_O_BASE64_COMPLETO_DA_FOTO",
+          "caption": "Legenda objetiva da peça",
+          "position": "after-content"
+        }
+      ],
       "videoPlaybackId": "",
       "videoPosition": "after-content",
       "type": "decision"
@@ -64,7 +70,21 @@ O arquivo de importação é JSON UTF-8 com `format: "contrem-course-v1"` e `mod
 }
 ```
 
-Regras atuais do importador: título e `body` não vazios; `question` não vazia; **2 a 6** alternativas preenchidas; `correct` é o índice da correta, começando em **0**; até **20 cartões** por módulo, cada um como par de textos; conteúdo do módulo até 25.000 caracteres. As imagens do curso são URLs HTTPS após upload. O importador aceita durações legadas como `90 minutos` e converte para `hours`.
+Regras atuais do importador: título e `body` não vazios; `question` não vazia; **2 a 6** alternativas preenchidas; `correct` é o índice da correta, começando em **0**; até **20 cartões** por módulo, cada um como par de textos; conteúdo do módulo até 25.000 caracteres. O importador aceita durações legadas como `90 minutos` e converte para `hours`.
+
+### Imagens no mesmo JSON
+
+Para entregar **curso e fotos em um único arquivo**, o JSON precisa conter os bytes de cada imagem em uma URI completa no formato `data:image/<tipo>;base64,<conteúdo-base64>`. Não basta incluir o nome do arquivo, um caminho local ou uma URL temporária do computador.
+
+- Capa: `coverImage`.
+- Fundo do card: `cardImage`.
+- Fotos de cada aula: `modules[].images[]`, com `url`, `caption` e `position` (`before-content`, `after-content` ou `after-cards`). Use esse campo para fotos incorporadas. O campo legado `image` aceita URL HTTPS, não imagem base64.
+- Tipos aceitos: JPEG, PNG e WebP; no máximo **8 fotos por módulo**. Cada imagem original deve ter até **12 MB** e o arquivo JSON completo até **25 MB**.
+- As strings `COLE_AQUI_...` do exemplo são marcadores editoriais: ao gerar o arquivo real, substitua cada uma pelo conteúdo base64 completo, sem reticências, espaços adicionados ou quebra do prefixo `data:image/...;base64,`.
+- Ao importar, vá a **Studio → Importar treinamento** e aguarde o envio das imagens. O Studio usa o armazenamento existente, reduz as imagens para JPEG e troca os dados embutidos por URLs HTTPS. Imagens idênticas são enviadas uma só vez.
+- A importação prepara um rascunho no editor; **ela não salva o curso no banco automaticamente**. Confira capa, card, fotos e posições; depois use **Salvar no banco**, revise e publique com ADM Master.
+
+Se o chat não conseguir anexar os bytes ao JSON, peça uma pasta/ZIP de imagens junto do JSON ou gere as imagens separadamente para download; não diga que um JSON apenas com links contém as fotos.
 
 ## 4. Atividades, avaliação e progresso
 
@@ -84,7 +104,7 @@ O botão **Baixar SCORM 1.2 (.zip)** gera um pacote demonstrativo de um SCO. Seu
 1. Defina público, nível, duração, objetivo geral e resultados esperados. Verifique a fonte técnica do assunto.
 2. Escreva o mapa de módulos e a **leitura completa** de cada um; prepare cartões, exemplos e perguntas sem duplicação. Indique vídeos e imagens como apoio.
 3. Mostre uma prévia baseada no projeto atual para revisão do proprietário. Ajuste textos e atividades antes de montar o JSON final quando ele pedir esse fluxo.
-4. Gere e valide o `contrem-course-v1`; importe no Studio como **rascunho**, confira todos os módulos, cartões, capa, card, horas, classificação, vídeos e gabaritos. Salve no banco e teste na visão do aluno.
+4. Gere e valide o `contrem-course-v1`, com imagens incorporadas quando o arquivo precisar levar as fotos junto; importe no Studio como **rascunho** e aguarde o envio das imagens. Confira módulos, cartões, capa, card, fotos, horas, classificação, vídeos e gabaritos. Salve no banco e teste na visão do aluno.
 5. Faça revisão técnica/editorial, confirme 80% e duas tentativas ou a exceção autorizada. O ADM Master publica; libere a matrícula e confira o player com conta de aluno. Não use o estado `READY` da Vercel como prova de funcionamento completo.
 6. Registre alterações, limites conhecidos e testes no documento de continuidade do módulo. Trabalhe em branch/PR e preserve a `main` e os cursos existentes.
 
