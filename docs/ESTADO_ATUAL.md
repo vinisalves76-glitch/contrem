@@ -55,3 +55,7 @@ Branch `feature/studio-configuracoes-na-lateral` separa configurações gerais e
 ## Correção da revisão no Studio — 29/11/2026
 
 Ao salvar ou publicar na tela de revisão, a confirmação marcada deve permanecer ativa. A captura de campos agora só invalida a revisão quando o editor de módulo ou as configurações gerais estão realmente abertos. Ver `docs/continuidade/studio-revisao-salvar.md`.
+
+## Incidente da galeria do Studio resolvido — 29/11/2026
+
+A PR #45 introduziu `photoFields is not defined` ao abrir treinamentos. A PR #46 restaurou as funções ausentes, a importação, os estilos e a exibição das fotos no player oficial. Correção publicada em `contrem.vercel.app`, commit `6ff6b74331f6c15b552ac35430444264c84a233b`, com testes de regressão e arquivos do domínio oficial conferidos. Consulte [o histórico do incidente](continuidade/studio-galeria-emergencia.md) para causa, impacto, evidências, limites da validação e procedimento de diagnóstico.
