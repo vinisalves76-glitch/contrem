@@ -51,3 +51,7 @@ Branch `feature/studio-configuracoes-treinamento` derivada da `main` `791783b`. 
 ## Preview de navegação no editor — 29/11/2026
 
 Branch `feature/studio-configuracoes-na-lateral` separa configurações gerais e edição dos módulos no menu lateral do Studio. Ao abrir um módulo, as configurações gerais saem da área principal. Ver `docs/continuidade/studio-configuracoes-na-lateral.md`. Somente preview; produção permanece inalterada.
+
+## Correção da revisão no Studio — 29/11/2026
+
+Ao salvar ou publicar na tela de revisão, a confirmação marcada deve permanecer ativa. A captura de campos agora só invalida a revisão quando o editor de módulo ou as configurações gerais estão realmente abertos. Ver `docs/continuidade/studio-revisao-salvar.md`.
