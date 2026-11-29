@@ -1,46 +1,162 @@
+/* CONTREM / Site institucional. No framework or third-party runtime.
+   Video slots are optional: add licensed clips only after reviewing docs/media-guide.md.
+   Leave a slot empty to keep its optimized photographic fallback. */
+const VIDEO_ASSETS = Object.freeze({
+  hero: '' // Example: 'assets/hero-loop.mp4' — use only after adding the real file to this module
+});
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('#navegacao');
-toggle.addEventListener('click', () => {
-  const open = toggle.getAttribute('aria-expanded') !== 'true';
-  toggle.setAttribute('aria-expanded', String(open));
-  nav.classList.toggle('open', open);
-  toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
-});
-function closeMenu() { toggle.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); toggle.setAttribute('aria-label', 'Abrir menu'); }
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); });
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-function selectTab(tab, focus = false) {
- tabs.forEach(t => { const selected = t === tab; t.setAttribute('aria-selected', String(selected)); t.tabIndex = selected ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !selected; });
- if(focus) tab.focus();
+const nav = document.getElementById('navegacao');
+
+function closeMenu({restoreFocus = false} = {}) {
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-label', 'Abrir menu');
+  nav.classList.remove('open');
+  document.body.classList.remove('menu-open');
+  if (restoreFocus) toggle.focus();
 }
-tabs.forEach((tab, i) => {
- tab.addEventListener('click', () => selectTab(tab));
- tab.addEventListener('keydown', e => { let target; if(e.key === 'ArrowRight' || e.key === 'ArrowLeft') target = tabs[(i + 1) % tabs.length]; if(e.key === 'Home') target = tabs[0]; if(e.key === 'End') target = tabs[tabs.length - 1]; if(target) { e.preventDefault(); selectTab(target, true); } });
+
+toggle.addEventListener('click', () => {
+  const willOpen = toggle.getAttribute('aria-expanded') !== 'true';
+  toggle.setAttribute('aria-expanded', String(willOpen));
+  toggle.setAttribute('aria-label', willOpen ? 'Fechar menu' : 'Abrir menu');
+  nav.classList.toggle('open', willOpen);
+  document.body.classList.toggle('menu-open', willOpen);
 });
-document.querySelectorAll('[data-interest]').forEach(button => button.addEventListener('click', () => {
- document.querySelector('#interest').value = button.dataset.interest;
- document.querySelector('#contato').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
- document.querySelector('[name="nome"]').focus({preventScroll: true});
+nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => closeMenu()));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') closeMenu({restoreFocus: true});
+});
+window.matchMedia('(min-width: 951px)').addEventListener('change', event => {
+  if (event.matches) closeMenu();
+});
+
+// Lightweight progress indicator: one animation-frame update for a burst of scroll events.
+const header = document.querySelector('.site-header');
+const progress = document.querySelector('.reading-progress');
+let scrollQueued = false;
+function drawScrollPosition() {
+  header.classList.toggle('is-scrolled', window.scrollY > 28);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+  scrollQueued = false;
+}
+window.addEventListener('scroll', () => {
+  if (scrollQueued) return;
+  scrollQueued = true;
+  window.requestAnimationFrame(drawScrollPosition);
+}, {passive: true});
+window.addEventListener('resize', drawScrollPosition, {passive: true});
+drawScrollPosition();
+
+// Reveal content only if the browser can observe it. No-JS remains fully visible.
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  document.documentElement.classList.add('js-motion');
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold: 0.08, rootMargin: '0px 0px -25px 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches) {
+      revealObserver.disconnect();
+      document.documentElement.classList.remove('js-motion');
+    }
+  }, {once: true});
+}
+
+// Optional quiet, muted media. The image is always displayed underneath as fallback.
+const lowData = navigator.connection && navigator.connection.saveData;
+if (!reducedMotion.matches && !lowData) {
+  document.querySelectorAll('video[data-video-slot]').forEach(video => {
+    const path = VIDEO_ASSETS[video.dataset.videoSlot];
+    if (!path) return;
+    const source = document.createElement('source');
+    source.src = path;
+    source.type = 'video/mp4';
+    video.append(source);
+    video.addEventListener('playing', () => video.classList.add('is-playing'));
+    video.addEventListener('error', () => video.classList.remove('is-playing'));
+    source.addEventListener('error', () => video.classList.remove('is-playing'));
+    video.load();
+    video.play().catch(() => video.classList.remove('is-playing'));
+  });
+}
+
+// An open disclosure is closed when another one is selected (older browsers too).
+const services = [...document.querySelectorAll('.service-row')];
+services.forEach(service => service.addEventListener('toggle', () => {
+  if (!service.open) return;
+  services.forEach(other => { if (other !== service) other.open = false; });
 }));
-const dialog = document.querySelector('#proposal-dialog');
+
+const interest = document.getElementById('interest');
+const contact = document.getElementById('contato');
+document.querySelectorAll('[data-interest]').forEach(button => button.addEventListener('click', () => {
+  interest.value = button.dataset.interest;
+  contact.scrollIntoView({behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'start'});
+  // Do not shift scroll position after navigating to the form.
+  document.querySelector('[name="nome"]').focus({preventScroll:true});
+}));
+
+// Preserved proposal workflow. This is NOT an email submission and has no backend.
+const dialog = document.getElementById('proposal-dialog');
+const form = document.getElementById('proposal-form');
+const summary = document.getElementById('proposal-summary');
+const status = document.getElementById('copy-status');
 let proposal = '';
-document.querySelector('#proposal-form').addEventListener('submit', e => {
- e.preventDefault(); const d = new FormData(e.currentTarget);
- proposal = `SOLICITAÇÃO DE PROPOSTA — CONTREM\n\nNome: ${d.get('nome').trim()}\nEmpresa: ${d.get('empresa').trim()}\nE-mail: ${d.get('email').trim()}\nInteresse: ${d.get('interesse')}\n\nNecessidade:\n${d.get('mensagem').trim()}`;
- document.querySelector('#proposal-summary').textContent = proposal;
- document.querySelector('#copy-status').textContent = '';
- dialog.showModal();
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(form);
+  const value = name => String(data.get(name) || '').trim();
+  proposal = [
+    'SOLICITAÇÃO DE PROPOSTA — CONTREM',
+    '',
+    'Nome: ' + value('nome'),
+    'Empresa: ' + value('empresa'),
+    'E-mail: ' + value('email'),
+    'Interesse: ' + value('interesse'),
+    '',
+    'Necessidade:',
+    value('mensagem')
+  ].join('\n');
+  summary.textContent = proposal;
+  status.textContent = '';
+  dialog.showModal();
 });
+
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', e => { if(e.target === dialog) {const r = dialog.getBoundingClientRect(); if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();} });
-document.querySelector('#copy-proposal').addEventListener('click', async () => {
- try { await navigator.clipboard.writeText(proposal); document.querySelector('#copy-status').textContent = 'Texto copiado. Pronto para compartilhar.'; }
- catch { document.querySelector('#copy-status').textContent = 'Não foi possível copiar automaticamente. Selecione o texto acima ou baixe a solicitação.'; }
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const rect = dialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 });
-document.querySelector('#download-proposal').addEventListener('click', () => {
- const url = URL.createObjectURL(new Blob([proposal], {type:'text/plain;charset=utf-8'}));
- const a = document.createElement('a'); a.href = url; a.download = 'solicitacao-contrem.txt'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
- document.querySelector('#copy-status').textContent = 'Solicitação preparada para download.';
+
+document.getElementById('copy-proposal').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(proposal);
+    status.textContent = 'Texto copiado. Agora você pode compartilhar pelo canal comercial da CONTREM.';
+  } catch {
+    status.textContent = 'O navegador bloqueou a cópia automática. Selecione o resumo acima ou use a opção de baixar.';
+    summary.focus();
+  }
 });
-document.querySelector('#year').textContent = new Date().getFullYear();
+document.getElementById('download-proposal').addEventListener('click', () => {
+  const blob = new Blob([proposal], {type: 'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'solicitacao-contrem.txt';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status.textContent = 'Arquivo de texto preparado para download.';
+});
+
+document.getElementById('year').textContent = String(new Date().getFullYear());
