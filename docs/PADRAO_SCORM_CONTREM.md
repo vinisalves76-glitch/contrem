@@ -56,6 +56,7 @@ O arquivo de importação é JSON UTF-8 com `format: "contrem-course-v1"` e `mod
       "options": ["Alternativa A", "Alternativa B", "Alternativa C"],
       "correct": 1,
       "image": "",
+      "images": [{"url": "https://exemplo.com/peca.jpg", "caption": "Peça mostrada na foto", "position": "after-content"}],
       "videoPlaybackId": "",
       "videoPosition": "after-content",
       "type": "decision"
@@ -65,6 +66,8 @@ O arquivo de importação é JSON UTF-8 com `format: "contrem-course-v1"` e `mod
 ```
 
 Regras atuais do importador: título e `body` não vazios; `question` não vazia; **2 a 6** alternativas preenchidas; `correct` é o índice da correta, começando em **0**; até **20 cartões** por módulo, cada um como par de textos; conteúdo do módulo até 25.000 caracteres. As imagens do curso são URLs HTTPS após upload. O importador aceita durações legadas como `90 minutos` e converte para `hours`.
+
+A galeria de aula em desenvolvimento aceita até **8 fotos por módulo**, com URL HTTPS, legenda de até 180 caracteres e posição `before-content`, `after-content` ou `after-cards`. O campo legado `image` continua aceito. A publicação da galeria depende da migration `20261129123000_academy_studio_lesson_photos.sql`; até ela ser aplicada e verificada, use a prévia editorial para revisar o posicionamento das fotos.
 
 ## 4. Atividades, avaliação e progresso
 
