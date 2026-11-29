@@ -13,3 +13,19 @@
 #importProject[hidden]{display:none!important}
 .course-settings{border:1px solid #dce3e9;border-radius:12px;background:#f8fafb;padding:clamp(18px,2.5vw,28px);margin-bottom:30px}.course-settings>h2{margin:0 0 8px}.course-settings .check{margin:12px 0}.course-settings .course-images{background:#fff}.module-settings-head{border-top:1px solid #dce3e9;padding:22px 0 8px}.module-settings-head h2{font-size:28px}
 .lesson-photo-editor{margin:26px 0;padding:20px;border:1px solid var(--line);border-radius:12px;background:#f8fafb}.lesson-photo-field{display:grid;grid-template-columns:minmax(140px,210px) 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--line)}.lesson-photo-field img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}.lesson-photo{margin:20px 0}.lesson-photo img{display:block;width:100%;max-height:440px;object-fit:contain;background:#eef2f5;border-radius:10px}.lesson-photo figcaption{padding:8px 2px;color:var(--muted);font-size:14px}@media(max-width:650px){.lesson-photo-field{grid-template-columns:1fr}}
+
+/* Padrão de leitura compartilhado pelo Studio e por todos os cursos publicados. */
+.lesson-cover{align-items:center;justify-content:center;text-align:center}
+.lesson-cover strong{margin-inline:auto}
+.academy-course-overview{text-align:center;max-width:1120px;margin:0 auto 22px}
+.academy-course-overview .lesson-cover strong{max-width:24ch}
+.academy-course-overview .note{max-width:900px;margin-inline:auto;text-align:center}
+.academy-course-content h2,.academy-course-content h3,.studio-lesson h2,.studio-lesson h3{text-align:center}
+.academy-course-content .playerbody>.eyebrow,.studio-lesson>.eyebrow{text-align:center}
+.academy-course-content .playerbody>p.muted,.studio-lesson>p.muted{text-align:center;max-width:75ch;margin:0 auto 18px}
+.academy-course-content .studio-body,.studio-lesson .studio-body{text-align:left;max-width:75ch;margin-inline:auto;line-height:1.7}
+.academy-course-content .studio-card,.studio-lesson .studio-card{text-align:center}
+.academy-course-content .studio-card span,.studio-lesson .studio-card span{text-align:left}
+.academy-course-content .question>.eyebrow,.academy-course-content .question>h3,.studio-lesson .studio-question>.eyebrow,.studio-lesson .studio-question>h3{text-align:center}
+.academy-course-summary>h2,.academy-course-summary>p{text-align:center}
+.academy-course-summary legend{text-align:center}
