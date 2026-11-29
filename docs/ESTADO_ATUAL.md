@@ -51,3 +51,7 @@ Branch `feature/studio-configuracoes-treinamento` derivada da `main` `791783b`. 
 ## Preview de navegação no editor — 29/11/2026
 
 Branch `feature/studio-configuracoes-na-lateral` separa configurações gerais e edição dos módulos no menu lateral do Studio. Ao abrir um módulo, as configurações gerais saem da área principal. Ver `docs/continuidade/studio-configuracoes-na-lateral.md`. Somente preview; produção permanece inalterada.
+
+## Preview de fotos por módulo — 29/11/2026
+
+Branch `feature/studio-fotos-por-modulo` adiciona galeria com até 8 fotos, legendas e posição em cada módulo. A migration de publicação está na branch e ainda não foi aplicada ao banco compartilhado. Ver `docs/continuidade/studio-fotos-por-modulo.md`. Produção permanece inalterada.
