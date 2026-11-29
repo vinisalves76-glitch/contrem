@@ -306,7 +306,7 @@ dialog h2{font-size:clamp(40px,5vw,62px);margin-top:19px}
   .hero-photo,.hero-video{object-position:71% center}
   .hero-vignette{background:linear-gradient(90deg,#05121CEB,#05121CAA),linear-gradient(0deg,#05121CBB,transparent 50%)}
   .hero-content{padding-top:93px}
-  .hero h1{font-size:clamp(64px,13.6vw,94px);letter-spacing:-.01em;line-height:.89;max-width:660px;margin-top:24px}
+  .hero h1{font-size:clamp(43px,12.5vw,87px);letter-spacing:-.01em;line-height:.92;max-width:660px;margin-top:24px}
   .hero-lower{margin-top:29px;gap:23px}
   .hero-lower p{font-size:16px;max-width:450px;line-height:1.5}
   .hero-actions{align-items:stretch;gap:12px;flex-direction:column}
@@ -332,7 +332,7 @@ dialog h2{font-size:clamp(40px,5vw,62px);margin-top:19px}
   .field-visual img{object-position:72% 49%}
   .field-image-label{left:22px;right:22px;bottom:18px;font-size:8px}
   .field-message{padding:65px var(--pad) 75px;min-height:530px}
-  .field-message h2{font-size:clamp(68px,13vw,92px);margin-top:35px}
+  .field-message h2{font-size:clamp(48px,10.7vw,80px);margin-top:35px}
   .field-message>p:not(.section-code){margin-top:25px;font-size:16px}
   .method-heading h2{font-size:clamp(65px,12.5vw,91px)}
   .method-heading>p:not(.section-code){font-size:16px}
@@ -345,7 +345,7 @@ dialog h2{font-size:clamp(40px,5vw,62px);margin-top:19px}
   .ecosystem-panels{grid-template-columns:1fr}
   .ecosystem-card{min-height:470px;padding:25px}
   .tec-card{margin-top:0}
-  .ecosystem-card .eco-center strong{font-size:clamp(102px,19vw,170px)}
+  .ecosystem-card .eco-center strong{font-size:clamp(60px,17vw,95px)}
   .tec-card .eco-center strong{font-size:clamp(124px,26vw,195px)}
   .eco-bottom{display:flex}.eco-bottom>span:first-child{font-size:13px;max-width:250px}.eco-bottom>span:last-child{font-size:9px;max-width:100px;text-align:right;margin-top:0}
   .eco-note{font-size:11px;line-height:1.5}
@@ -359,7 +359,7 @@ dialog h2{font-size:clamp(40px,5vw,62px);margin-top:19px}
   .form-row{grid-template-columns:1fr;gap:0}
   #proposal-form label{margin-bottom:18px}
   .form-top{font-size:9px;gap:10px}
-  .footer-wordmark{font-size:clamp(92px,22.5vw,160px)}
+  .footer-wordmark{font-size:clamp(72px,21vw,160px)}
   .footer-main{gap:18px;padding-bottom:30px}
   .footer-main p{font-size:16px}
   .footer-links{gap:14px 20px;padding-block:25px}
@@ -369,10 +369,10 @@ dialog h2{font-size:clamp(40px,5vw,62px);margin-top:19px}
 @media(max-width:380px){
   :root{--pad:18px}
   .brand-type small{letter-spacing:.06em}
-  .hero h1{font-size:clamp(57px,13.5vw,70px)}
+  .hero h1{font-size:clamp(43px,12.5vw,50px)}
   .hero-foot{margin-top:45px}
-  .ecosystem-card .eco-center strong{font-size:100px}
-  .field-message h2{font-size:63px}
+  .ecosystem-card .eco-center strong{font-size:60px}
+  .field-message h2{font-size:48px}
   .method-steps article{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
