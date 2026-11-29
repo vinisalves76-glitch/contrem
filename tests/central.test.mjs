@@ -44,3 +44,18 @@ test('CSS dos módulos não busca imagens na raiz de outra aplicação',async()=
   }
  }
 });
+
+test('Site institucional CONTREM: rotas, mídia, proposta e acessibilidade permanecem íntegros',async()=>{
+ const html=await readFile('dist/index.html','utf8');
+ const js=await readFile('dist/app.js','utf8');
+ const css=await readFile('dist/styles.css','utf8');
+ for(const anchor of ['inicio','solucoes','metodo','ecossistema','sobre','contato','proposal-form','proposal-dialog','interest'])assert(html.includes('id="'+anchor+'"'),anchor);
+ for(const link of ['/academia/','/contremtec/'])assert(html.includes('href="'+link+'"'),link);
+ for(const asset of ['styles.css','app.js','assets/logo.svg','assets/campo.webp'])assert(await exists('dist/'+asset),asset);
+ assert(html.includes('autoplay muted loop playsinline')&&html.includes('poster="assets/campo.webp"'));
+ assert(js.includes('if (!path) return;'),'Vídeo opcional não deve baixar arquivo ausente');
+ assert(js.includes('navigator.clipboard.writeText')&&js.includes('URL.createObjectURL'),'Cópia e download preservados');
+ assert(css.includes('prefers-reduced-motion:reduce'),'Movimento reduzido obrigatório');
+ assert(css.includes('.menu-toggle')&&css.includes('.service-row'),'Responsividade e serviços');
+ assert(!html.includes('https://www.youtube.com'),'Site institucional sem mídia de terceiros inserida');
+});
