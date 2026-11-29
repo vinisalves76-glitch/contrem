@@ -59,3 +59,7 @@ Ao salvar ou publicar na tela de revisão, a confirmação marcada deve permanec
 ## Incidente da galeria do Studio resolvido — 29/11/2026
 
 A PR #45 introduziu `photoFields is not defined` ao abrir treinamentos. A PR #46 restaurou as funções ausentes, a importação, os estilos e a exibição das fotos no player oficial. Correção publicada em `contrem.vercel.app`, commit `6ff6b74331f6c15b552ac35430444264c84a233b`, com testes de regressão e arquivos do domínio oficial conferidos. Consulte [o histórico do incidente](continuidade/studio-galeria-emergencia.md) para causa, impacto, evidências, limites da validação e procedimento de diagnóstico.
+
+## Hierarquia visual dos cursos — 29/11/2026
+
+Branch `feat/academia-alinhamento-tipografico-20261129`, derivada da `main` `5438c75`. No player compartilhado, títulos da abertura e dos módulos, chamadas curtas e perguntas ficam centralizados; a leitura principal permanece alinhada à esquerda e com largura confortável. Cards centralizam a chamada e mantêm a explicação revelada à esquerda. A regra se aplica por renderização e CSS comum a todos os cursos, inclusive versões já publicadas, sem reescrever dados, alterar progresso ou mudar publicação. Ver `docs/continuidade/academia-alinhamento-tipografico.md`.
