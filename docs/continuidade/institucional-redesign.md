@@ -39,3 +39,6 @@ Sem edição de arquivos da Academia, ContremTec, guia, SQL, APIs, Supabase ou a
 2. Substituir foto ilustrativa por conteúdo autorizado da CONTREM se disponível e aprovar captação de vídeo conforme guia.
 3. Implementar correções visuais **na branch** e gerar outra preview, caso necessário.
 4. Somente após comando explícito, revisar PR, executar QA final e planejar publicação da home sem regressões nos módulos.
+
+## Revisão fotográfica 03
+Três imagens ilustrativas geradas para a home foram recuperadas do HTML de teste e incorporadas como WebP locais: `hero-mineracao.webp`, `manutencao-motor.webp` e `treinamento-campo.webp`. A antiga `campo.webp` não é mais utilizada na home; a vitrine ilustrativa da Academia mantém seus cards de equipamentos e banner tipográfico, sem repetição. Nenhuma mudança nos apps ou na produção. A divulgação do ContremTec continua removida do site institucional.

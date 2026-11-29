@@ -51,11 +51,13 @@ test('Site institucional CONTREM: rotas, mídia, proposta e acessibilidade perma
  const css=await readFile('dist/styles.css','utf8');
  for(const anchor of ['inicio','solucoes','metodo','ecossistema','sobre','contato','proposal-form','proposal-dialog','interest'])assert(html.includes('id="'+anchor+'"'),anchor);
  assert(html.includes('href="/academia/"')); assert(!html.includes('href="/contremtec/"')); assert(html.includes('student-screen')); for(const asset of ['dist/contremtec/guia/assets/sy750h.webp','dist/contremtec/guia/assets/skt110h.jpg']) assert(await exists(asset),asset);
- for(const asset of ['styles.css','app.js','assets/logo.svg','assets/campo.webp'])assert(await exists('dist/'+asset),asset);
- assert(html.includes('autoplay muted loop playsinline')&&html.includes('poster="assets/campo.webp"'));
+ for(const asset of ['styles.css','app.js','assets/logo.svg','assets/hero-mineracao.webp','assets/manutencao-motor.webp','assets/treinamento-campo.webp'])assert(await exists('dist/'+asset),asset);
+ assert(html.includes('autoplay muted loop playsinline')&&html.includes('poster="assets/hero-mineracao.webp"'));
  assert(js.includes('if (!path) return;'),'Vídeo opcional não deve baixar arquivo ausente');
  assert(js.includes('navigator.clipboard.writeText')&&js.includes('URL.createObjectURL'),'Cópia e download preservados');
  assert(css.includes('prefers-reduced-motion:reduce'),'Movimento reduzido obrigatório');
  assert(css.includes('.menu-toggle')&&css.includes('.service-row'),'Responsividade e serviços');
  assert(!html.includes('https://www.youtube.com'),'Site institucional sem mídia de terceiros inserida');
 });
+
+test('Home: fotografias distintas, sem a antiga imagem repetida',async()=>{const html=await readFile('dist/index.html','utf8');assert(!html.includes('assets/campo.webp'));for(const name of ['hero-mineracao.webp','manutencao-motor.webp','treinamento-campo.webp']){assert(await exists('dist/assets/'+name));assert.equal((html.match(new RegExp('src="assets/'+name+'"','g'))||[]).length,1,name);}});
