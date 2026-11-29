@@ -27,3 +27,12 @@ test('published learner player renders photos at all three positions with videos
  assert.equal(document.querySelectorAll('.lesson-photo').length,3);assert.equal(document.querySelectorAll('.lesson-video').length,1);assert.equal(document.querySelectorAll('[data-reveal]').length,1);assert(!document.getElementById('runtime').textContent.includes('not defined'));
  const html=document.getElementById('runtime').innerHTML;assert(html.indexOf('0.jpg')<html.indexOf('Leitura principal'));assert(html.indexOf('1.jpg')>html.indexOf('Leitura principal'));assert(html.indexOf('2.jpg')>html.indexOf('Verso'));
 });
+
+test('importação de JSON faz upload de fotos embutidas e capas',async()=>{
+ const {document}=domSetup(fs.readFileSync(path.join(src,'criador-ia/index.html'),'utf8'));let uploaded=0;
+ const raw={format:'contrem-course-v1',title:'WP14T QA',audience:'Técnicos',level:'Avançado',hours:1,interactive:true,quiz:true,score:80,attempts:2,coverImage:'data:image/jpeg;base64,ZmFrZWNvdmVy',cardImage:'data:image/jpeg;base64,ZmFrZWNhcmQ',modules:[{title:'Diagnóstico',goal:'Analisar',body:'Texto de apoio',question:'Qual teste?',options:['Medir','Trocar sem teste'],correct:0,cards:[['Pista','Explicação']],images:[{url:'data:image/jpeg;base64,ZmFrZWltYWdl',caption:'Sensor',position:'after-content'}]}]};
+ const cloud={role:'admin',localKey:'import-test',rows:[],uploadImage:async()=>('https://images.example/'+(++uploaded)+'.jpg'),list:async()=>[],save:async()=>{throw Error('save not expected')}};
+ const context={document,structuredClone,URL,URLSearchParams,TextEncoder,crypto:webcrypto,atob,Blob,File,CONTREM_AUTHORING_BOOT:Promise.resolve(cloud),location:{search:'',origin:'https://example.org'},history:{replaceState(){}},localStorage:{setItem(){},getItem(){return null}},scrollTo(){},setTimeout(){},clearTimeout(){},console};context.window=context;context.parent=context;vm.createContext(context);
+ await vm.runInContext(fs.readFileSync(path.join(src,'criador-ia/app.js'),'utf8'),context);const input=document.getElementById('importProject');await input.onchange({target:{files:[{size:100,text:async()=>JSON.stringify(raw)}]}});
+ assert.equal(uploaded,3,document.getElementById('toast').textContent);assert(document.querySelector('#root').innerHTML.includes('https://images.example/1.jpg'));assert(document.querySelector('#root').textContent.includes('Diagnóstico'));
+});
