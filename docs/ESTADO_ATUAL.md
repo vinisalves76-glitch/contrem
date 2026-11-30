@@ -67,3 +67,5 @@ A PR #49 foi integrada no commit `18cc9509bad383460181a62e0fcb5f62c96837d6` e pu
 ## Integração da Comunidade e dos fóruns — 30/11/2026
 
 A branch `feature/academia-social-integrada` integra Comunidade, Fórum geral e Fórum do curso ao login da Academia. Alunos acessam as áreas gerais e entram nos fóruns dos cursos publicados para os quais têm matrícula. O ADM Master modera publicações, tópicos e respostas. A migração aditiva foi aplicada ao banco ativo com autorização do proprietário. A interface fica no deployment de Preview. Ver `docs/continuidade/academia-comunidade-forum.md`.
+
+O cabeçalho da prévia oferece **Sair** no painel do aluno e do ADM, com retorno ao login para trocar de conta.

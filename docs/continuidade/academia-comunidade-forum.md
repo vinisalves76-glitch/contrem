@@ -24,3 +24,9 @@ A interface usa `apps/academia/src/assets/academy-social.js` e `academy-social.c
 ## Prévia conectada
 
 [Abrir a Academia na Vercel](https://contrem-git-feature-aca-03f55f-vinicius-alves-projects-fdea38e8.vercel.app/academia/). Deployment `dpl_3sjzCJChQCuNqbdPLsgmXtW3RcQd` no commit `d2d31e4`, estado `READY`. A página com o login existente e o script social responderam HTTP 200. A rota pública da Academia continua usando o build de produção sem o módulo social.
+
+## Alteração do botão Sair
+
+A inclusão da Comunidade e do Fórum alongou o menu fixo e deixou o botão de saída abaixo da área visível em janelas baixas. O cabeçalho da conta agora exibe **Sair** no painel do aluno e do ADM. A lateral tem rolagem em janelas baixas. O botão usa o fluxo existente de encerramento de sessão e confirmações de edição pendente.
+
+A correção está na mesma branch e no PR #53. O Chromium confirmou a visibilidade do botão e a troca de sessão entre aluno e ADM nas resoluções 1440×650, 820×620, 390×780 e 320×568.

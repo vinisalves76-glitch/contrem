@@ -64,6 +64,8 @@ const click=async id=>$(id).onclick({preventDefault(){},currentTarget:$(id)});
  set('cloudEmail',owner);set('cloudPassword','mock');await submit('cloudLoginForm');
  assert.equal(context.AcademySession.role,'admin');
  assert.equal($('app').classList.contains('hidden'),false);
+ assert.equal(document.querySelector('.workspace-header #exit'),$('exit'),'Sair deve estar no cabeçalho da conta');
+ assert.equal(document.querySelectorAll('#exit').length,1,'O painel deve ter um único botão para encerrar a sessão');
  assert.equal($('adminNav').hidden,false);assert.equal($('studentNav').hidden,true);
  assert.equal($('createTestCourses').closest('details').hidden,true,'QA fictício não aparece no conectado');
  assert.equal($('newAdminCourse').disabled,false);
