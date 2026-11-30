@@ -43,6 +43,11 @@
   $('studentAccountCompany').textContent=company;
   $('studentAccountRole').textContent=jobTitle;
  }
+ function registerArea(area){
+  const key=area.dataset.studentSection;
+  areas[key]=area;
+  labels[key]=area.dataset.label;
+ }
  function setup(){
   if(ready)return;
   const view=$('studentView');
@@ -89,6 +94,7 @@
   if(!connected||!areas[target])return false;
   if($('connectedAcademyOverlay')?.hidden===false)return false;
   if($('studentView').classList.contains('hidden'))show('studentView');
+  if(areas[target].hasAttribute('data-student-section')&&$('contremIntro'))$('contremIntro').hidden=true;
   for(const [name,area] of Object.entries(areas)){
    area.hidden=name!==target;
    area.classList.toggle('current',name===target);
@@ -99,7 +105,7 @@
    studentTab:'home',myAcademiesConnectedTab:'academies'
   };
   for(const button of nav.querySelectorAll('button')){
-   const area=menuTargets[button.id]||{
+   const area=menuTargets[button.id]||button.dataset.studentArea||{
     'my-courses':'courses','my-performance':'performance',
     'my-profile':'profile','my-certificates':'certificates'
    }[button.dataset.jump];
@@ -126,5 +132,5 @@
   connected=false;current='home';account={};
   for(const area of Object.values(areas))area.hidden=area!==areas.home;
  });
- window.CONTREM_STUDENT_NAV={go,updateAccount,getCurrent:()=>current};
+ window.CONTREM_STUDENT_NAV={go,registerArea,updateAccount,getCurrent:()=>current};
 })();

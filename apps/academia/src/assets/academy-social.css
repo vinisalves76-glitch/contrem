@@ -1,0 +1,395 @@
+#adminView.social-moderating > :not(#academyModeration) {
+  display: none !important;
+}
+
+.social-workspace {
+  --social-surface: #fff;
+  --social-edge: #dce4eb;
+  --social-accent: #9b4818;
+  --social-muted: #506475;
+  max-width: 1120px;
+  margin-inline: auto;
+  color: var(--navy);
+}
+
+.social-workspace :focus-visible,
+.social-dialog :focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.social-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.social-heading h1 {
+  margin: 0 0 5px;
+  font-size: clamp(2.3rem, 4.2vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.social-heading p {
+  margin: 0;
+  color: var(--social-muted);
+  font-size: 1rem;
+}
+
+.social-list {
+  display: grid;
+  gap: 16px;
+}
+
+.social-card {
+  min-width: 0;
+  border: 1px solid var(--social-edge);
+  border-radius: 16px;
+  background: var(--social-surface);
+  box-shadow: 0 4px 18px rgb(16 42 67 / 5%);
+}
+
+.social-compose,
+.social-filters,
+.social-topic,
+.social-detail-replies,
+.social-empty {
+  padding: clamp(16px, 2.45vw, 24px);
+}
+
+.social-workspace h2 {
+  margin: 0;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.social-compose h2,
+.social-detail-replies h2 {
+  font-size: 1.2rem;
+}
+
+.social-workspace input,
+.social-workspace textarea,
+.social-workspace select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #c8d5df;
+  border-radius: 9px;
+  padding: 9px 12px;
+  color: var(--navy);
+  background: #fbfcfd;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.social-workspace input[type="file"] {
+  padding: 8px;
+}
+
+.social-workspace textarea {
+  resize: vertical;
+}
+
+.social-workspace label {
+  display: block;
+  font-size: 0.925rem;
+  font-weight: 700;
+  margin-top: 13px;
+  margin-bottom: 5px;
+}
+
+.social-file {
+  margin-top: 10px;
+  border-top: 1px solid var(--social-edge);
+}
+
+.social-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.social-actions button,
+.social-lesson-forum,
+.social-back-course,
+.social-more,
+.social-remove {
+  min-height: 42px;
+  font-size: 0.94rem;
+}
+
+.social-back-course {
+  margin-bottom: 16px;
+}
+
+.social-lesson-forum {
+  margin-inline-start: 8px;
+  margin-bottom: 6px;
+}
+
+.scorm-focused .social-lesson-forum,
+#classView:fullscreen .social-lesson-forum {
+  display: none !important;
+}
+
+.social-compose-actions {
+  justify-content: flex-end;
+  margin-top: 13px;
+}
+
+.social-status {
+  margin: 12px 0;
+  color: #1b6143;
+  font-weight: 700;
+}
+
+.social-status.error,
+.social-remove {
+  color: #9e3126;
+}
+
+.social-status:empty {
+  margin: 0;
+}
+
+.social-post,
+.social-topic-detail {
+  overflow: hidden;
+}
+
+.social-post .social-entry-body,
+.social-topic-detail .social-entry-body,
+.social-post-actions {
+  padding: 15px clamp(16px, 2.45vw, 24px);
+}
+
+.social-author {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  min-width: 0;
+}
+
+.social-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffefe3;
+  color: #8e4218;
+  font-weight: 800;
+  font-size: 0.91rem;
+}
+
+.social-author strong {
+  display: block;
+  line-height: 1.25;
+  font-size: 1rem;
+}
+
+.social-author small {
+  display: block;
+  margin-top: 2px;
+  color: var(--social-muted);
+  font-size: 0.85rem;
+}
+
+.social-user-text {
+  margin: 12px 0 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.social-post-photo {
+  display: block;
+  width: 100%;
+  max-height: 550px;
+  object-fit: contain;
+  background: #14283c;
+}
+
+.social-picture {
+  min-height: 4px;
+}
+
+.social-photo-unavailable {
+  padding: 12px 24px;
+  color: var(--social-muted);
+}
+
+.social-post-actions {
+  border-top: 1px solid var(--social-edge);
+}
+
+.social-workspace button[aria-pressed="true"] {
+  border: 1px solid #edc7ad;
+  color: #81401c;
+  background: #fff1e5;
+}
+
+.social-filter-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.social-course-forum .social-filter-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.social-workspace .social-filter-grid:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.social-filters,
+.social-question {
+  margin-bottom: 16px;
+}
+
+.social-filters label {
+  margin-top: 0;
+}
+
+.social-topic-meta,
+.social-topic-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  justify-content: space-between;
+  color: var(--social-muted);
+  font-size: 0.9rem;
+}
+
+.social-topic-meta {
+  margin: 0 0 9px;
+}
+
+.social-topic-foot {
+  margin-top: 15px;
+}
+
+.social-category {
+  color: var(--social-accent);
+  font-weight: 800;
+}
+
+.social-badge {
+  padding: 3px 9px;
+  border-radius: 14px;
+  color: #704d18;
+  background: #fff2d8;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.social-badge.resolved {
+  color: #1a6345;
+  background: #e5f5eb;
+}
+
+.social-topic-link {
+  padding: 0;
+  background: transparent;
+  color: var(--navy);
+  text-align: left;
+  font: inherit;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.social-topic-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.social-topic .social-author,
+.social-topic-detail h2 + .social-author {
+  margin-top: 12px;
+}
+
+.social-topic-detail > button {
+  margin: 0 20px 16px;
+}
+
+.social-detail-replies {
+  margin-top: 16px;
+}
+
+.social-reply {
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid var(--social-edge);
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.social-response-form button,
+.social-reply button,
+.social-more {
+  margin-top: 10px;
+}
+
+.social-muted,
+.social-empty {
+  color: var(--social-muted);
+}
+
+.social-mod-menu {
+  margin-bottom: 15px;
+}
+
+.social-dialog,
+.social-course-dialog {
+  color: var(--navy);
+  border: 1px solid #dce4eb;
+  border-radius: 16px;
+}
+
+.social-dialog {
+  width: min(440px, calc(100% - 30px));
+  padding: 24px;
+}
+
+.social-course-dialog {
+  width: min(940px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: clamp(14px, 3vw, 28px);
+  background: #f2f4f6;
+  overflow-y: auto;
+}
+
+.social-dialog::backdrop,
+.social-course-dialog::backdrop {
+  background: rgb(11 31 51 / 66%);
+}
+
+.social-danger {
+  background: #a63028;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .social-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .social-heading {
+    margin-bottom: 17px;
+  }
+  .social-post-actions {
+    gap: 6px;
+  }
+  .social-compose-actions {
+    justify-content: space-between;
+  }
+}

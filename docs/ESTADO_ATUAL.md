@@ -63,3 +63,7 @@ A PR #45 introduziu `photoFields is not defined` ao abrir treinamentos. A PR #46
 ## Hierarquia visual dos cursos — 29/11/2026
 
 A PR #49 foi integrada no commit `18cc9509bad383460181a62e0fcb5f62c96837d6` e publicada em `contrem.vercel.app` pelo deployment `dpl_6mPxScyBkB8evoH8bUuBk2HrHmMS`. No player compartilhado, títulos da abertura e dos módulos, chamadas curtas e perguntas ficam centralizados; a leitura principal permanece alinhada à esquerda e com largura confortável. Cards centralizam a chamada e mantêm a explicação revelada à esquerda. A regra se aplica por renderização e CSS comum a todos os cursos, inclusive versões já publicadas, sem reescrever dados, alterar progresso ou mudar publicação. Build e CI passaram; o player e o CSS foram consultados no domínio. Ver `docs/continuidade/academia-alinhamento-tipografico.md`.
+
+## Integração da Comunidade e dos fóruns — 30/11/2026
+
+A branch `feature/academia-social-integrada` integra Comunidade, Fórum geral e Fórum do curso ao login da Academia. Alunos acessam as áreas gerais e entram nos fóruns dos cursos publicados para os quais têm matrícula. O ADM Master modera publicações, tópicos e respostas. A migração aditiva foi aplicada ao banco ativo com autorização do proprietário. A interface fica no deployment de Preview. Ver `docs/continuidade/academia-comunidade-forum.md`.
