@@ -30,3 +30,5 @@ A interface usa `apps/academia/src/assets/academy-social.js` e `academy-social.c
 A inclusão da Comunidade e do Fórum alongou o menu fixo e deixou o botão de saída abaixo da área visível em janelas baixas. O cabeçalho da conta agora exibe **Sair** no painel do aluno e do ADM. A lateral tem rolagem em janelas baixas. O botão usa o fluxo existente de encerramento de sessão e confirmações de edição pendente.
 
 A correção está na mesma branch e no PR #53. O Chromium confirmou a visibilidade do botão e a troca de sessão entre aluno e ADM nas resoluções 1440×650, 820×620, 390×780 e 320×568.
+
+A revisão `46a507d` está no deployment `dpl_o2Jm4VkXwjPaEdpXK82ALK9cK6Dx`. O HTML e o CSS atualizados responderam HTTP 200 pelo endereço da branch. Os dois workflows do PR passaram nesta revisão.
