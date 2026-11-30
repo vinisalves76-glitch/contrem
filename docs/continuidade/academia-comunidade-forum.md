@@ -20,3 +20,7 @@ A interface usa `apps/academia/src/assets/academy-social.js` e `academy-social.c
 - Testes existentes da Academia, APIs e build central passaram.
 - PostgreSQL isolado verificou as matrículas, os papéis, a revogação, a separação dos fóruns, a paginação, os reenvios, o acesso às fotos e a exclusão em cascata.
 - Chromium em 390, 820 e 1440 px usou o login da interface com contas fictícias e o mesmo SQL em banco isolado. Foram testados publicação com foto compartilhada, curtida, comentário, tópico geral, fórum de curso normal e interativo, retorno à aula e moderação. A validação no banco ativo foi de leitura.
+
+## Prévia conectada
+
+[Abrir a Academia na Vercel](https://contrem-git-feature-aca-03f55f-vinicius-alves-projects-fdea38e8.vercel.app/academia/). Deployment `dpl_3sjzCJChQCuNqbdPLsgmXtW3RcQd` no commit `d2d31e4`, estado `READY`. A página com o login existente e o script social responderam HTTP 200. A rota pública da Academia continua usando o build de produção sem o módulo social.
