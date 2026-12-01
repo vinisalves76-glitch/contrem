@@ -23,7 +23,7 @@ A interface usa `apps/academia/src/assets/academy-social.js` e `academy-social.c
 
 ## Prévia conectada
 
-[Abrir a Academia na Vercel](https://contrem-git-feature-aca-03f55f-vinicius-alves-projects-fdea38e8.vercel.app/academia/). Deployment `dpl_3sjzCJChQCuNqbdPLsgmXtW3RcQd` no commit `d2d31e4`, estado `READY`. A página com o login existente e o script social responderam HTTP 200. A rota pública da Academia continua usando o build de produção sem o módulo social.
+[Abrir a prévia da Academia na Vercel](https://contrem-git-feature-aca-03f55f-vinicius-alves-projects-fdea38e8.vercel.app/academia/). Deployment `dpl_3sjzCJChQCuNqbdPLsgmXtW3RcQd` no commit `d2d31e4`, estado `READY`. A página com o login existente e o script social responderam HTTP 200.
 
 ## Alteração do botão Sair
 
@@ -32,3 +32,9 @@ A inclusão da Comunidade e do Fórum alongou o menu fixo e deixou o botão de s
 A correção está na mesma branch e no PR #53. O Chromium confirmou a visibilidade do botão e a troca de sessão entre aluno e ADM nas resoluções 1440×650, 820×620, 390×780 e 320×568.
 
 A revisão `46a507d` está no deployment `dpl_o2Jm4VkXwjPaEdpXK82ALK9cK6Dx`. O HTML e o CSS atualizados responderam HTTP 200 pelo endereço da branch. Os dois workflows do PR passaram nesta revisão.
+
+## Publicação autorizada — 01/12/2026
+
+A versão reúne Comunidade, fóruns, moderação e o botão **Sair**. O build parte da `main` após as verificações do [PR #53](https://github.com/vinisalves76-glitch/contrem/pull/53). O [endereço oficial](https://contrem.vercel.app/academia/) usa a migração social já aplicada ao Supabase.
+
+A comparação dos builds preservou os arquivos servidos pelo site institucional, pela CONTREMTEC, pelo guia e pelo player. A leitura no banco ativo foi confirmada para aluno e ADM Master. O ponto de retorno confirmado antes da publicação é o deployment Vercel `dpl_GmB4ARoTogcpYY6qwcfseFH18R9E`, revisão `84ae231`. A revisão e o deployment desta entrega são registrados no PR.
