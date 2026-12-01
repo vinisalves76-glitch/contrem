@@ -395,6 +395,7 @@
    try{await service.signOut();}catch{message('Não foi possível encerrar a sessão. Tente novamente.',true);return;}
   }
   resetToDemo();
+  window.scrollTo({top:0,behavior:'instant'});
  };
  const baseSaveProfile=saveProfile;saveProfile=function(){baseSaveProfile();if(mode==='cloud')document.getElementById('profileStatus').textContent='Alterações preparadas. Acompanhe o salvamento no painel da conta.';};
  document.getElementById('saveProfile').onclick=saveProfile;

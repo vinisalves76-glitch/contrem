@@ -58,10 +58,5 @@ document.getElementById('enter')?.addEventListener('click', () => {
 document.getElementById('displayName')?.addEventListener('keydown', event => {
  if(event.key === 'Enter') { event.preventDefault(); document.getElementById('enter').click(); }
 });
-// Add the same exit action to the mobile shell, keeping the original exit behavior.
-const mobileExit = document.createElement('button'); mobileExit.className='mobile-exit';
-mobileExit.textContent='Sair'; mobileExit.type='button'; mobileExit.setAttribute('aria-label','Sair do ambiente');
-mobileExit.addEventListener('click', () => { document.getElementById('exit').click(); window.scrollTo({top:0,behavior:'instant'}); });
-document.querySelector('.workspace-header').append(mobileExit);
 document.querySelector('#app > .muted:last-child').classList.add('app-footer');
 
